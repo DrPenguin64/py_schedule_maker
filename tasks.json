@@ -1,0 +1,19 @@
+
+{
+  "tasks": [
+    {
+      "task": "Finish physics homework",
+      "due": "2026-11-30T18:00:00",
+      "time_estimate": 120,
+      "min_worktime_increment": 15,
+      "max_worktime_increment": 45
+    },
+    {
+      "task": "Study Japanese",
+      "due": "2026-12-01T21:00:00",
+      "time_estimate": 60,
+      "min_worktime_increment": 10,
+      "max_worktime_increment": 30
+    }
+  ]
+}

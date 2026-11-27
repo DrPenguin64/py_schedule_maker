@@ -1,0 +1,4 @@
+{
+    "credentials_path": "./credentials.json",
+    "token_path": "./token.json"
+}

@@ -1,0 +1,40 @@
+
+{
+    "habits": [
+        {
+            "habit": "Exercise",
+            "times_per_week": 5,
+            "preferred_days": [
+                "monday",
+                "tuesday"
+            ],
+            "banned_days": [
+                "friday"
+            ],
+            "min_length": 30,
+            "max_length": 45
+        },
+        {
+            "habit": "Study Japanese",
+            "times_per_week": 4,
+            "preferred_days": [
+                "monday",
+                "wednesday",
+                "thursday"
+            ],
+            "banned_days": [
+                "sunday"
+            ],
+            "min_length": 20,
+            "max_length": 60
+        },
+        {
+            "habit": "Clean room",
+            "times_per_week": 1,
+            "preferred_days": [],
+            "banned_days": [],
+            "min_length": 15,
+            "max_length": 30
+        }
+    ]
+}
