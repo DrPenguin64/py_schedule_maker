@@ -57,17 +57,23 @@ def connect_gcal(credentials_PATH, token_PATH):
     return build('calendar', 'v3', credentials=creds)
 
 def LOAD_CONFIG():
+    global credentials_PATH
+    global token_PATH
+    print("Reading config.json...")
     with open("config.json", "r") as file:
         config = json.load(file)
     credentials_PATH = config["credentials_path"]
     token_PATH = config["token_path"]
+    print("Done.")
 
 def LOAD_SETTINGS():
+    print("Reading user_settings.json...")
     with open("user_settings.json", "r") as file:
         USER_SETTINGS = json.load(file)["user_settings"]
 
     for entry in USER_SETTINGS:
         print(entry)
+    print("Done.")
 
 # Load config
 LOAD_CONFIG()
@@ -79,7 +85,7 @@ USE_GCAL_INTEGRATION = True
 
 # LOAD SETTINGS
 
-
+print("\n"*2)
 printType("Welcome to Reclaim.py")
 printType("Would you like to connect your Google Calendar?")
 choice = menu(["Yes", "No"], 1)
