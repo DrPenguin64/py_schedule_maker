@@ -67,6 +67,7 @@ def LOAD_CONFIG():
     print("Done.")
 
 def LOAD_SETTINGS():
+    global USER_SETTINGS
     print("Reading user_settings.json...")
     with open("user_settings.json", "r") as file:
         USER_SETTINGS = json.load(file)["user_settings"]
@@ -161,4 +162,21 @@ while True:
             time.sleep(0.6)
     elif last_input.split(" ")[0] == "settings":
         _SETTINGS_ = ['']
-        print("Which setting would you like to edit?")
+        printType("Which setting would you like to edit?")
+        choice = menu( list(USER_SETTINGS.keys()) + ["BACK"])
+        if choice[1] == "BACK":
+            print() # newline
+        else:
+            new_value = input("Input new value: ")
+            # basic type check validation
+            if ( type(USER_SETTINGS[choice[1]]) == type(new_value) ): # all good
+                USER_SETTINGS[choice[1]] = new_value
+                # save json
+                with open("user_settings.json", "w") as file:
+                    json.dump({"user_settings": USER_SETTINGS}, file, indent=4)
+                print("user_settings.json saved.")
+            else:
+                print(f"Error: expected type for {choice[1]} is {str( type(choice[1]) ) } ")
+    elif last_input == "start server":
+        printType("Starting local server...")
+        #todo
